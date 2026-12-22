@@ -37,6 +37,6 @@ Open the project folder and run `src/main/Main.java`. The Book Ticket window ope
 - Simulated cash or card payment, receipt generation, booking history and cancellation.
 - Seat release after cancellation and an updated sales report.
 
-The project retains the 20 core application classes and `Payable` interface in their original packages. Swing presentation classes are kept separately in `guimain`, `guibooking` and `guirecords`. Five-member core responsibilities are listed in [Team Task Distribution](docs/Team_Task_Distribution.md). See the [UML diagram](docs/UML_Class_Diagram.puml), [project report](docs/Project_Report.md), [GUI layer guide](docs/GUI_Layer_Guide.md), and [study guides](docs/Study_Guides/).
+The project retains the 20 core application classes and `Payable` interface in their original packages. Swing presentation classes are kept separately in `guimain`, `guibooking` and `guirecords`. See the [UML diagram](docs/UML_Class_Diagram.puml), [GUI layer guide](docs/GUI_Layer_Guide.md), and [testing summary](docs/Testing_Summary.md).
 
 Customer and booking data remain in memory for one run. Payment is simulated; no actual card information is requested.
