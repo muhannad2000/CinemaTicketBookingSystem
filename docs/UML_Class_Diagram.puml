@@ -1,0 +1,269 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package main {
+  class Main {
+    +main(args: String[]): void
+    +createMovies(): ArrayList<Movie>
+    +createShowtimes(movies: ArrayList<Movie>): ArrayList<Showtime>
+  }
+}
+package menu {
+  class Menu {
+    -movies: ArrayList<Movie>
+    -customers: ArrayList<Customer>
+    -showtimes: ArrayList<Showtime>
+    -manager: BookingManager
+    -input: InputHandler
+    -receipt: Receipt
+    +start(): void
+    -registerCustomer(): void
+    -viewAvailableSeats(): void
+    -bookTicket(): void
+    -cancelBooking(): void
+  }
+}
+package input {
+  class InputHandler {
+    -scanner: Scanner
+    +InputHandler(scanner: Scanner)
+    +readInt(prompt: String): int
+    +readLine(prompt: String): String
+    +readText(prompt: String): String
+  }
+}
+package validation {
+  class Validator {
+    +{static} isValidName(name: String): boolean
+    +{static} isValidEmail(email: String): boolean
+    +{static} isValidSeatNumber(number: int, capacity: int): boolean
+    +{static} isMenuSelection(choice: int, min: int, max: int): boolean
+  }
+}
+package movie {
+  class Movie {
+    -movieId: int
+    -title: String
+    -genre: String
+    -duration: int
+    +Movie(id: int, title: String, genre: String, duration: int)
+    +getTitle(): String
+    +getDuration(): int
+    +displayInfo(): void
+    +toString(): String
+  }
+}
+package customer {
+  class Customer {
+    -customerId: int
+    -name: String
+    -email: String
+    +Customer(id: int, name: String, email: String)
+    +getName(): String
+    +getEmail(): String
+    +displayInfo(): void
+  }
+}
+package hall {
+  class CinemaHall {
+    -hallId: int
+    -hallName: String
+    -capacity: int
+    +CinemaHall(id: int, name: String)
+    +CinemaHall(id: int, name: String, capacity: int)
+    +getCapacity(): int
+    +displayInfo(): void
+  }
+}
+package showtime {
+  class Showtime {
+    -showtimeId: int
+    -movie: Movie
+    -cinemaHall: CinemaHall
+    -time: String
+    -seats: ArrayList<Seat>
+    +Showtime(id: int, movie: Movie, hall: CinemaHall, time: String)
+    +getAvailableSeats(): int
+    +findSeat(number: int): Seat
+    +displayShowtime(): void
+  }
+}
+package seat {
+  class Seat {
+    -seatNumber: int
+    -reserved: boolean
+    +Seat(number: int)
+    +reserve(): boolean
+    +release(): void
+    +isReserved(): boolean
+  }
+}
+package ticket {
+  abstract class Ticket {
+    -ticketId: int
+    -customer: Customer
+    -showtime: Showtime
+    -seat: Seat
+    #Ticket(id: int, customer: Customer, showtime: Showtime, seat: Seat)
+    {abstract} +calculatePrice(): double
+    {abstract} +getTicketType(): String
+    +displayTicket(): void
+  }
+}
+package regular {
+  class RegularTicket {
+    +{static} {final} PRICE: double = 150.0
+    +calculatePrice(): double
+    +getTicketType(): String
+  }
+}
+package student {
+  class StudentTicket {
+    +{static} {final} PRICE: double = 100.0
+    +calculatePrice(): double
+    +getTicketType(): String
+  }
+}
+package vip {
+  class VIPTicket {
+    +{static} {final} PRICE: double = 250.0
+    +calculatePrice(): double
+    +getTicketType(): String
+  }
+}
+package booking {
+  class Booking {
+    -bookingId: int
+    -ticket: Ticket
+    -payment: Payment
+    -active: boolean
+    +cancelBooking(): boolean
+    +isActive(): boolean
+    +displayBooking(): void
+  }
+}
+package manager {
+  class BookingManager {
+    -bookings: ArrayList<Booking>
+    -nextBookingId: int
+    -nextTicketId: int
+    -discount: Discount
+    +createBooking(customer: Customer, showtime: Showtime, seat: int, type: String, code: String, method: String): Booking
+    +cancelBooking(id: int): boolean
+    +findBooking(id: int): Booking
+    +listBookings(): void
+    +getBookings(): ArrayList<Booking>
+  }
+}
+package payable {
+  interface Payable {
+    +processPayment(): boolean
+    +refundPayment(): boolean
+  }
+}
+package payment {
+  class Payment {
+    -{static} nextId: int
+    -paymentId: int
+    -amount: double
+    -paymentMethod: String
+    -paymentStatus: String
+    +processPayment(): boolean
+    +refundPayment(): boolean
+    +displayPayment(): void
+  }
+}
+package discount {
+  class Discount {
+    +{static} {final} PROMO_CODE: String
+    -{static} {final} RATE: double
+    +calculateDiscount(price: double): double
+    +calculateDiscount(price: double, code: String): double
+    +applyDiscount(price: double, code: String): double
+  }
+}
+package receipt {
+  class Receipt {
+    +generateReceipt(booking: Booking): String
+    +displayReceipt(booking: Booking): void
+  }
+}
+package report {
+  class SalesReport {
+    +calculateTotalRevenue(bookings: ArrayList<Booking>): double
+    +countActiveBookings(bookings: ArrayList<Booking>): int
+    +countCancelledBookings(bookings: ArrayList<Booking>): int
+    +generateReport(bookings: ArrayList<Booking>): String
+  }
+}
+package statistics {
+  class Statistics {
+    +countRegularTickets(bookings: ArrayList<Booking>): int
+    +countStudentTickets(bookings: ArrayList<Booking>): int
+    +countVIPTickets(bookings: ArrayList<Booking>): int
+    +findMostPopularMovie(bookings: ArrayList<Booking>): Movie
+    +calculateAverageTicketPrice(bookings: ArrayList<Booking>): double
+  }
+}
+Ticket <|-- RegularTicket
+Ticket <|-- StudentTicket
+Ticket <|-- VIPTicket
+Payment ..|> Payable
+Showtime "1" *-- "20" Seat : owns
+Movie "1" <-- "0..*" Showtime
+CinemaHall "1" <-- "0..*" Showtime
+Customer "1" <-- "0..*" Ticket
+Showtime "1" <-- "0..*" Ticket
+Seat "1" <-- "0..*" Ticket
+Booking "1" --> "1" Ticket
+Booking "1" --> "1" Payment
+BookingManager "1" o-- "0..*" Booking
+BookingManager ..> Discount
+Menu ..> InputHandler
+Menu ..> Validator
+Menu ..> BookingManager
+Menu ..> SalesReport
+Menu ..> Receipt
+SalesReport ..> Statistics
+Statistics ..> Movie
+Receipt ..> Booking
+package guimain {
+  class CinemaFrame {
+    -movies: ArrayList<Movie>
+    -showtimes: ArrayList<Showtime>
+    -manager: BookingManager
+    +findOrCreateCustomer(name: String, email: String): Customer
+    +refreshPages(): void
+  }
+  class Theme {
+    +{static} label(text: String, size: int, bold: boolean, color: Color): JLabel
+    +{static} card(): JPanel
+    +{static} field(hint: String): JTextField
+    +{static} button(text: String, primary: boolean): JButton
+  }
+}
+package guibooking {
+  class BookingPanel {
+    -movieBox: JComboBox<Movie>
+    -showtimeBox: JComboBox<Showtime>
+    -selectedSeat: int
+    +selectMovie(movie: Movie): void
+    +refreshSeats(): void
+  }
+}
+package guirecords {
+  class RecordsPanel {
+    -manager: BookingManager
+    -salesPage: boolean
+    +refresh(): void
+  }
+}
+Main --> CinemaFrame : opens desktop window
+CinemaFrame *-- BookingPanel
+CinemaFrame *-- RecordsPanel
+CinemaFrame ..> Theme
+BookingPanel ..> BookingManager
+RecordsPanel ..> BookingManager
+@enduml

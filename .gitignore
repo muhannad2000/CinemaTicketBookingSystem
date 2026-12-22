@@ -1,0 +1,28 @@
+# Build & compiled artifacts
+out/
+*.class
+*.jar
+*.zip
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Environment & secrets
+.env
+.env.*
+
+# Personal, team, coursework, and submission files (kept local only)
+docs/submission/
+docs/team_sharing/
+docs/project rools/
+docs/Study_Guides/
+docs/Code_Walkthrough/
+docs/Project_Report.md
+docs/Team_Task_Distribution.md
+docs/Presentation_Guide.md
+docs/Course_Concept_Mapping.md
+
