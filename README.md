@@ -40,3 +40,9 @@ Open the project folder and run `src/main/Main.java`. The Book Ticket window ope
 The project retains the 20 core application classes and `Payable` interface in their original packages. Swing presentation classes are kept separately in `guimain`, `guibooking` and `guirecords`. See the [UML diagram](docs/UML_Class_Diagram.puml), [GUI layer guide](docs/GUI_Layer_Guide.md), and [testing summary](docs/Testing_Summary.md).
 
 Customer and booking data remain in memory for one run. Payment is simulated; no actual card information is requested.
+
+## Contributors
+
+- **Muhannad Alshatti** ([@muhannad2000](https://github.com/muhannad2000))
+- **miar_dev** ([@miaralbarghouth](https://github.com/miaralbarghouth))
+
